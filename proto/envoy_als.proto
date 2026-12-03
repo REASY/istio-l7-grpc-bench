@@ -1,0 +1,28 @@
+syntax = "proto3";
+package envoy.service.accesslog.v3;
+
+// Minimal wire-compatible schema for Envoy AccessLogService v3
+// (envoy/service/accesslog/v3/als.proto). Keeping log_entry as raw bytes
+// avoids vendoring all of Envoy's transitive API protos while still counting
+// every individual HTTP/TCP log entry and byte streamed by Envoy.
+service AccessLogService {
+  rpc StreamAccessLogs(stream StreamAccessLogsMessage) returns (StreamAccessLogsResponse);
+}
+
+message StreamAccessLogsResponse {}
+
+message StreamAccessLogsMessage {
+  bytes identifier = 1;
+  oneof log_entries {
+    HTTPAccessLogEntries http_logs = 2;
+    TCPAccessLogEntries tcp_logs = 3;
+  }
+}
+
+message HTTPAccessLogEntries {
+  repeated bytes log_entry = 1;
+}
+
+message TCPAccessLogEntries {
+  repeated bytes log_entry = 1;
+}

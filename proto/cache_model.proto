@@ -1,0 +1,18 @@
+syntax = "proto3";
+package example.catalog.benchmark.cache.model;
+
+message SetCacheRequest {
+  string key = 1;
+  bytes value = 2;
+  int64 expiresAt = 3;
+}
+
+message SetCacheResponse {
+  SetCacheStatus status = 1;
+  string msg = 2;
+}
+
+enum SetCacheStatus {
+  SUCCESS = 0;
+  FAILURE = 1;
+}

@@ -1,0 +1,10 @@
+"Subsystem (server Envoy self-time, Istio 1.29.5)",Share,Representative hot symbols
+HTTP/2 + nghttp2 + HeaderMap + HCM/Router,28.01%,"nghttp2_hd_deflate_hd_bufs (0.87%), StreamImpl::buildHeaders (0.66%), saveHeader (0.56%), nghttp2_hd_inflate_hd_nv (0.48%), nghttp2_hd_huff_decode (0.47%), HeaderValidator::IsValidHeaderValue (0.43%)"
+"Other Envoy C++ (event loop, buffers, absl, std)",24.90%,"runtimeFeatureEnabled (0.49%), MemBlockBuilder::appendData (0.46%), Buffer::Slice drain/charge (0.38%)"
+Kernel / TCP / nf_tables / libc / vdso,21.10%,"nft_counter_eval (1.48%), __memmove_avx512 (1.17%), vdso (0.96%), nft_immediate_eval (0.86%), nft_do_chain (0.85%)"
+tcmalloc / new / delete,5.22%,"FreeWithHooksOrPerThread (1.12%), TCMallocPolicy (1.67%), operator new[] (0.66%), operator delete[] (0.62%)"
+istio.stats + Envoy::Stats + peer_metadata,4.63%,"SymbolTable::join (1.42%), IstioStatsFilter::populatePeerInfo (0.33%), counterFromStatNameWithTags (0.23%)"
+gRPC ALS + Protobuf (access-log-grpc),4.15%,"HttpGrpcAccessLog::emitLog (0.33%), protobuf Map / HTTPRequestProperties::ByteSizeLong / AccessLogCommon::ByteSizeLong"
+Lua / LuaJIT + getenv (access-log-metadata),3.65%,"libc getenv (0.74%), lj_alloc_malloc (0.33%), lj_str_new (0.25%), lj_alloc_free (0.17%)"
+BoringSSL / TLS / crypto,1.66%,"aes_gcm_dec_update_vaes_avx512 (0.12%), SslSocket::doWrite, tls_open_record"
+FileAccessLog + Formatter (/dev/stdout),1.03%,"FormatterImpl::format (0.27%), StreamInfoFormatterProvider"

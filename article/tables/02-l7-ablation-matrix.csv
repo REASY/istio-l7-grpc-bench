@@ -1,0 +1,11 @@
+"Profile (Istio 1.32.1, 16k unary RPC/s)",Combined proxy cores,p99 (ms),What changed
+00-l4-tcp,0.86,0.23,L4 mTLS + TCP Access Log Service (ALS) + stdout
+01-l7-bare,1.31,0.45,HTTP/2 HttpConnectionManager (HCM) + mTLS
+02-l7-istio-stats,1.49,0.61,+ peer_metadata and istio.stats
+03-l7-lua-verbatim,1.92,0.75,"+ per-RPC Lua (18 os.getenv, 16 header writes)"
+04-l7-grpc-als,2.26,0.87,+ 100%-sampled HTTP gRPC ALS
+05-l7-prod-full,2.39,0.84,+ /dev/stdout access log
+06-opt-lua-hoisted,2.10,0.81,"Hoisted env lookups, 8 writes (−12% vs full)"
+06b-opt-native-headers,1.88,0.74,Native headers_to_add (−21% vs full)
+06c-opt-wasm-headers,2.21,0.74,"Rust Proxy-Wasm in V8 (+17.6% median CPU, ~106 MiB RSS vs native)"
+07-opt-no-als-no-stdout,1.54,0.58,"Native headers + stats, no ALS/stdout (−35% vs full)"

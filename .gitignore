@@ -1,0 +1,13 @@
+/bench-bin/target/
+/wasm-filter/target/
+/bin/
+/certs/*.pem
+/certs/*.csr
+/certs/*.srl
+/certs/*.ext
+/configs/generated/
+/results/
+.DS_Store
+.idea/
+__pycache__/
+*.pyc

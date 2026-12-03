@@ -1,0 +1,7 @@
+syntax = "proto3";
+import "cache_model.proto";
+package example.catalog.benchmark.cache.service;
+
+service CatalogCacheApi {
+  rpc StoreRecordWithTtl(example.catalog.benchmark.cache.model.SetCacheRequest) returns (example.catalog.benchmark.cache.model.SetCacheResponse);
+}
