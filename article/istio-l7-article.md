@@ -191,6 +191,8 @@ When an HTTP/2 worker builds a deep backlog of active streams, cache thrashing a
 
 ## What helped
 
+In Istio, `protocol: tcp` (L4) still keeps STRICT mTLS, but Envoy only forwards bytes and load-balances per TCP connection. You give up per-RPC load balancing, L7 routing and retries, and per-RPC metrics and access logs, so multi-replica gRPC backends need client-side balancing (such as a headless Service with gRPC `round_robin`, or connection rotation) to avoid pinning to a subset of pods. Declaring `protocol: grpc` (L7) buys all of those features back, at the cost of parsing HTTP/2 and running the filter chain on every stream.
+
 **Reduce RPC rate (micro-batching) or use `protocol: tcp` when L7 per-RPC routing is not needed.** Moving to 64-item micro-batching cut the RPC rate by 64×. During a later 4× traffic burst (~100,000 items/s combined, ~2,000 batch RPC/s into one receiver pod), L7 inbound p99 stayed at 4.5 ms mean and 21.1 ms max (outbound 22.9–27.5 ms), with the 2× double-queue ratio gone. At MTU 1500, big 64-item batches do shift Envoy from per-RPC overhead to per-byte and per-packet overhead (~2.7–3.0 ms of Envoy CPU per batch RPC and occasional NIC budget exhaustion, `softnet_times_squeezed`, on the receiver), so batch size still has a practical ceiling, but it eliminated the unary wall.
 
 **Cut the optional ~35% L7 tax if you stay on unary gRPC.** Replacing per-RPC Lua header writes with native `request/response_headers_to_add` saved 21% CPU (and beat Proxy-Wasm by 17.6% median CPU and ~106 MiB RSS). Disabling `/dev/stdout` per-RPC access logs and sampling or 64 KiB-batching gRPC ALS saved another 18% from there. That raises every worker's single-thread ceiling without adding pods.
